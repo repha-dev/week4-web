@@ -1,0 +1,128 @@
+/* ========================
+   RESET & BASE STYLES
+   ======================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* ========================
+   HEADER (Static)
+   ======================== */
+header {
+  background: #4cafef; /* Light Blue */
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* ========================
+   NAVIGATION BAR (Flexbox)
+   ======================== */
+.navbar ul {
+  display: flex; /* FLEXBOX: Align items horizontally */
+  justify-content: center;
+  list-style: none;
+  background: #333; /* Dark Gray */
+}
+
+.navbar li {
+  margin: 0 1rem;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 0;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+/* ========================
+   MAIN LAYOUT (CSS Grid)
+   ======================== */
+.grid-layout {
+  display: grid; /* GRID: Two-column layout */
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* CONTENT SECTION */
+.content {
+  background: #f9f9f9; /* Light Gray */
+  padding: 1rem;
+}
+
+/* SIDEBAR SECTION */
+.sidebar {
+  background: #efefef; /* Slightly Darker Gray */
+  padding: 1rem;
+}
+
+/* ========================
+   CARDS SECTION (Flexbox)
+   ======================== */
+.card-container {
+  display: flex; /* FLEXBOX: Horizontal card layout */
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+}
+
+.card {
+  background: #ddd; /* Mid Gray */
+  padding: 1rem;
+  flex: 1 1 calc(33.333% - 1rem); /* Responsive flex-basis */
+  text-align: center;
+}
+
+/* ========================
+   FOOTER (Static)
+   ======================== */
+footer {
+  background: #4cafef; /* Light Blue */
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+/* ========================
+   RESPONSIVE BREAKPOINTS
+   ======================== */
+
+/* Tablet View */
+@media (max-width: 768px) {
+  /* GRID: Change to single-column layout */
+  .grid-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* FLEXBOX: Cards take 50% width */
+  .card {
+    flex: 1 1 calc(50% - 1rem);
+  }
+}
+
+/* Mobile View */
+@media (max-width: 480px) {
+  /* FLEXBOX: Stack nav links vertically */
+  .navbar ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* FLEXBOX: Cards take full width */
+  .card {
+    flex: 1 1 100%;
+  }
+}
